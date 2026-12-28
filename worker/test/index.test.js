@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createDecipheriv, createHash, generateKeyPairSync, verify } from "node:crypto";
 import worker, { jobOf, seal, repoOf, modJobOf, modSetJobOf, askOf, modsTag, libTag, PER_ADDRESS, MAX_BODY } from "../src/index.js";
 
-const REPO = "starling-client/mod-builds";
+const REPO = "dafeiyu-ya/starling-mod-builds";
 const COMMIT = "ac874422ed8f892505ff73d67ae486ecfee7a516";
 
 /** The cache of one Cloudflare location: what was put, until its max-age. */
@@ -116,7 +116,7 @@ class GitHub {
     if (method === "GET" && url.pathname === "/app/installations") {
       return json(200, [
         { id: 12, account: { login: "someone-else" } },
-        { id: 77, account: { login: "starling-client" } },
+        { id: 77, account: { login: "dafeiyu-ya" } },
       ]);
     }
     if (method === "POST" && url.pathname === "/app/installations/77/access_tokens") {
