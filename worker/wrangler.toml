@@ -1,0 +1,20 @@
+# Starling CN 专属云端编译网关 (Cloudflare Worker)
+# 部署方法：
+#   cd worker && npm install
+#   npx wrangler login
+#   npx wrangler deploy
+#   echo <TOKEN或AppID> | npx wrangler secret put GITHUB_TOKEN
+# 部署完成后将得到的 https://starling-compile.<子域>.workers.dev
+# 填入 dafeiyu-ya/starling 仓库的 packaging/android/build-server.txt 即可全局生效。
+
+name = "starling-compile"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[vars]
+REPO = "dafeiyu-ya/starling-mod-builds"
+
+# 每小时触发一次 clean.yml 清理过期临时请求
+[triggers]
+crons = ["47 * * * *"]
